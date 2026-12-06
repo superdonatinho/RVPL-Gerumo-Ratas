@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3b7751">
+  <title>RVPL | Gerumo ratas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="home" href="#" aria-label="Pradžia" title="Pradžia">⌂</a>
+      <div class="brand"><span class="brand-mark">✳</span><span>RESPUBLIKINĖ VILNIAUS<br>PSICHIATRIJOS LIGONINĖ</span></div>
+      <div class="tools">
+        <button id="soundBtn" class="icon-btn" aria-label="Įjungti arba išjungti garsą" title="Garsas">♫</button>
+        <button id="helpBtn" class="icon-btn" aria-label="Žaidimo taisyklės" title="Taisyklės">?</button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">RVPL KALĖDOS 2026</p>
+      <h1>Gerumo ratas</h1>
+      <p class="subtitle">Pasuk ratą ir padovanok gerumo!</p>
+    </section>
+
+    <section class="game" aria-label="Kalėdinis gerumo ratas">
+      <div class="wheel-wrap">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas id="wheel" width="900" height="900" aria-label="12 segmentų sukamas gerumo ratas"></canvas>
+        <button id="spinBtn" class="spin-center" aria-label="Sukti ratą"><span>♥</span></button>
+      </div>
+      <p class="hint" id="hint">Paspausk širdelę rato centre ir ištrauk savo gerumo misiją.</p>
+    </section>
+
+    <section id="result" class="result" hidden aria-live="polite">
+      <div class="result-icon" id="resultIcon">💚</div>
+      <p class="result-kicker">TAVO ŠIANDIENOS MISIJA</p>
+      <h2 id="resultTitle">Padovanok gerumo</h2>
+      <p id="resultText"></p>
+      <div class="result-actions">
+        <button id="doneBtn" class="primary-btn">Atlikta! 💚</button>
+        <button id="againBtn" class="secondary-btn">Sukti dar kartą</button>
+      </div>
+      <p class="thanks" id="thanks" hidden>Ačiū, kad kuri šiltesnę RVPL bendruomenę! ✨</p>
+    </section>
+
+    <footer>
+      <span>Maži geri darbai kuria didelę bendruomenę.</span>
+      <span class="footer-mark">RVPL&nbsp; • &nbsp;2026</span>
+    </footer>
+  </main>
+
+  <dialog id="helpDialog">
+    <button class="close" id="closeHelp" aria-label="Uždaryti">×</button>
+    <p class="eyebrow">KAIP ŽAISTI</p>
+    <h2>Gerumas prasideda nuo mažų dalykų</h2>
+    <ol>
+      <li>Paspausk širdelę rato centre.</li>
+      <li>Sulauk, kol ratas sustos ir parodys tavo misiją.</li>
+      <li>Atlik ją tada, kai patogu – visos užduotys savanoriškos.</li>
+      <li>Jei norisi, suk dar kartą ir pasidalyk gerumu su kolegomis.</li>
+    </ol>
+    <p class="dialog-note">Čia nėra laimėtojų ar pralaimėtojų. Svarbiausia – mažas dėmesys vienas kitam.</p>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>

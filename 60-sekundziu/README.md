@@ -1,25 +1,25 @@
-# RVPL 60 sekundžių iššūkis – bendras čempionatas
+# RVPL 60 sekundžių iššūkis – individualus čempionatas
 
-## Kas jau paruošta
+## Kas paruošta
 - Vienas bendras žaidimo puslapis.
-- Individuali rezultatų lentelė.
-- Skyrių reitingas pagal dalyvių rezultatų vidurkį (kad didesni skyriai neturėtų automatinio pranašumo).
-- Vienas rezultatas vienam vardui/slapyvardžiui ir skyriui.
-- Viešas skaitymas ir rezultatų pateikimas per Supabase.
+- Individuali visų dalyvių lyderių lentelė.
+- Dalyvavimas tik su vardu arba slapyvardžiu – skyriaus nurodyti nereikia.
+- Vienas rezultatas vienam vardui / slapyvardžiui.
+- Jokių prizų ar apdovanojimų – draugiškas individualus iššūkis.
+- Rezultatai saugomi bendroje Supabase duomenų bazėje.
 
-## Kad čempionatas veiktų visiems, reikia Supabase projekto
-1. Sukurk nemokamą projektą https://supabase.com/.
-2. Atidaryk projekto SQL Editor.
-3. Paleisk failo `schema.sql` turinį.
-4. Atidaryk Project Settings → API (arba Connect) ir nukopijuok Project URL bei anon/public key.
-5. Faile `index.html` pakeisk:
-   - `SUPABASE_PROJECT_URL` į savo Project URL;
-   - `SUPABASE_ANON_KEY` į anon/public key.
-6. Išsaugok GitHub pakeitimus. Puslapis bus pasiekiamas:
-   https://superdonatinho.github.io/RVPL-Gerumo-Ratas/60-sekundziu/
+## Duomenų bazės prijungimas
+1. Sukurk projektą https://supabase.com/ (jei dar nesukūrei).
+2. Atidaryk projekto SQL Editor ir paleisk visą `schema.sql` turinį.
+3. Atidaryk Project Settings → API (arba Connect) ir nukopijuok Project URL bei anon/public key.
+4. Faile `index.html` pakeisk `SUPABASE_PROJECT_URL` ir `SUPABASE_ANON_KEY` į savo projekto reikšmes.
+5. Išsaugok GitHub pakeitimus.
 
-## Svarbu prieš viešinant darbuotojams
-- Suderink tikslų skyrių/padalinių sąrašą ir įrašyk jį į select lauką faile index.html.
-- Naudok vardą arba slapyvardį, ne pavardę. Rezultatai matomi visiems, kas turi nuorodą.
-- Šis paprastas viešas variantas skirtas draugiškam vidiniam žaidimui, ne saugiam egzaminui: dalyvis teoriškai gali manipuliuoti naršyklės pateikiamais taškais. Jei reikalingas patikimas, nuo klastojimo apsaugotas čempionatas, reikėtų serverinės funkcijos, kuri pati tikrina atsakymus.
-- Unikalus vardas + skyrius riboja pakartotinį pateikimą, bet nepatvirtina darbuotojo tapatybės. Jei reikia tik darbuotojams skirto dalyvavimo, naudokite prisijungimą arba administratoriaus patvirtintą dalyvių sąrašą.
+Žaidimo adresas:
+https://superdonatinho.github.io/RVPL-Gerumo-Ratas/60-sekundziu/
+
+## Pastabos
+- Lyderių lentelė vieša visiems, turintiems nuorodą. Rekomenduojama naudoti slapyvardį arba tik vardą, ne pavardę.
+- Unikalus vardas / slapyvardis riboja pakartotinį pateikimą, bet nepatvirtina darbuotojo tapatybės.
+- Tai draugiškas žaidimas, ne saugus egzaminas: techniškai įgudęs dalyvis gali bandyti manipuliuoti naršyklės pateikiamais taškais. Patikimesniam variantui atsakymus turi tikrinti serverinė funkcija.
+- Jei ankstesnėje duomenų bazėje yra keli vienodi vardai, prieš kuriant unikalų indeksą gali reikėti išspręsti dublikatus.

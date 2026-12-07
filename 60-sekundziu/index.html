@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123a32">
+<title>RVPL | 60 sekundžių iššūkis</title>
+<style>
+:root{--g:#123a32;--g2:#245a49;--gold:#e5b34f;--cream:#fffaf0;--ink:#20352e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#2c6652,transparent 34%),linear-gradient(145deg,#0c2923,#1b493d);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);min-height:100vh}
+.snow{position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.5px);background-size:55px 55px,83px 83px;background-position:0 0,25px 35px}
+main{width:min(900px,calc(100% - 24px));margin:22px auto 50px;position:relative}
+header{text-align:center;color:#fff;padding:18px 8px 24px}.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:850;color:#f1d18a}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1;margin:10px 0;color:#fff;text-shadow:0 4px #09241e}header p{color:#dcebe3;max-width:570px;margin:12px auto}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{border:1px solid #ffffff50;background:#ffffff16;color:white;padding:10px 16px;border-radius:30px;font-weight:800;cursor:pointer}.tab.active{background:var(--gold);color:#18362d;border-color:var(--gold)}
+.panel{background:var(--cream);border:3px solid #e8c879;border-radius:24px;padding:clamp(17px,4vw,30px);box-shadow:0 18px 45px #061b17a8}
+.hidden{display:none!important}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.pill{background:#e8efdf;color:#285443;padding:7px 12px;border-radius:30px;font-size:.82rem;font-weight:800}
+h2{color:var(--g);margin:8px 0 12px;font-size:clamp(1.35rem,4vw,1.9rem)}p{line-height:1.5}.muted{color:#65776e}
+label{display:block;font-weight:800;font-size:.9rem;margin:14px 0 6px}input,select{width:100%;padding:13px;border:2px solid #d9dfd4;border-radius:12px;font:inherit;background:#fff}
+.btn{border:0;border-radius:13px;padding:14px 19px;background:var(--g);color:#fff;font-size:1rem;font-weight:850;cursor:pointer}.btn.gold{background:#d69d36;color:#18362d}.btn:disabled{opacity:.45;cursor:not-allowed}
+.full{width:100%;margin-top:18px}.notice{font-size:.82rem;color:#6b786f;background:#f0f0e7;border-radius:12px;padding:12px;margin-top:15px}
+.progress{height:9px;background:#e8e5d9;border-radius:20px;overflow:hidden;margin:17px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#2c755c,#e2ad45)}
+.timer{font-size:1.2rem;font-weight:900;color:#b83d3d;font-variant-numeric:tabular-nums}.question{font-size:1.15rem;font-weight:800;line-height:1.5;margin:20px 0}.options{display:grid;gap:10px}.option{width:100%;text-align:left;border:2px solid #d9dfd4;border-radius:13px;background:#fff;padding:13px 15px;font-size:1rem;font-weight:700;color:var(--ink);cursor:pointer}.option:disabled{opacity:1}.option.correct{background:#e4f4e9;border-color:#2b8058}.option.wrong{background:#fae8e5;border-color:#bd4a4a}
+.feedback{display:none;padding:12px;border-radius:12px;margin-top:14px;font-weight:750}.feedback.show{display:block}.good{background:#e4f4e9;color:#205d3c}.bad{background:#fae8e5;color:#8e3030}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.score{font-size:3rem;font-weight:950;color:var(--g)}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid #e2e5dc;font-size:.9rem}th{color:#68776f}.empty{padding:18px;background:#f0f0e7;border-radius:12px;color:#68776f}
+footer{text-align:center;color:#c9ded4;font-size:.78rem;margin:18px 0}
+@media(max-width:600px){.grid{grid-template-columns:1fr}main{margin-top:8px}}
+</style>
+</head>
+<body><div class="snow"></div><main>
+<header><div class="eyebrow">Respublikinė Vilniaus psichiatrijos ligoninė</div><h1>🎄 60 SEKUNDŽIŲ<br>IŠŠŪKIS</h1><p>RVPL kalėdinis čempionatas – žaisk individualiai ir padėk savo skyriui kopti į viršūnę!</p></header>
+<nav><button class="tab active" data-tab="play">🎮 Žaisti</button><button class="tab" data-tab="individual">🏆 Žaidėjai</button><button class="tab" data-tab="teams">🎄 Skyriai</button></nav>
+<section id="play" class="panel">
+<div id="start">
+<div class="row"><span class="pill">10 užduočių · iki 100 taškų</span><span class="pill">60 sek. kiekvienai</span></div>
+<h2>Ar pasiruošęs čempionatui?</h2><p class="muted">Sužaisk vieną kartą. Tavo rezultatas bus įtrauktas į individualią ir skyriaus lenteles.</p>
+<label for="player">Vardas arba žaidėjo slapyvardis</label><input id="player" maxlength="30" autocomplete="nickname" placeholder="Pvz., Donatas">
+<label for="dept">Skyrius / padalinys</label><select id="dept"><option value="">Pasirink skyrių arba padalinį</option><option>Administracija</option><option>Ūkio skyrius</option><option>Priėmimo-skubios pagalbos skyrius</option><option>Psichiatrijos skyrius</option><option>Vaikų ir paauglių skyrius</option><option>Slaugos skyrius</option><option>Konsultacijų skyrius</option><option>Kitas padalinys</option></select>
+<p class="notice">Pastaba: prieš paleidžiant čempionatą, skyrių sąrašą reikės suderinti su RVPL. Naudok tik vardą arba slapyvardį – pavardės nereikia.</p>
+<button class="btn gold full" id="startBtn">Pradėti čempionatą →</button>
+</div>
+<div id="quiz" class="hidden"><div class="row"><span class="pill" id="counter">1 / 10</span><span class="timer" id="timer">⏱ 60 s</span></div><div class="progress"><span id="bar"></span></div><div class="eyebrow" style="color:#9a762d" id="category"></div><h2 id="qtitle"></h2><div class="question" id="question"></div><div class="options" id="options"></div><div id="feedback" class="feedback"></div><button class="btn full" id="nextBtn" disabled>Kita užduotis →</button></div>
+<div id="finished" class="hidden"><div class="eyebrow" style="color:#9a762d">ČEMPIONATAS UŽBAIGTAS</div><h2 id="finishTitle">Šaunu!</h2><div class="score" id="finalScore">0</div><p>taškų iš 100</p><p id="finishMsg"></p><div id="saveState" class="notice">Siunčiamas rezultatas į bendrą čempionato lentelę…</div><button class="btn full" id="seeRanks">Peržiūrėti čempionato lenteles →</button></div>
+</section>
+<section id="individual" class="panel hidden"><h2>🏆 Individuali lyderių lentelė</h2><p class="muted">Geriausi čempionato rezultatai.</p><div id="individualRows" class="empty">Kraunami rezultatai…</div></section>
+<section id="teams" class="panel hidden"><h2>🎄 Skyrių čempionatas</h2><p class="muted">Skyriai rikiuojami pagal dalyvių vidutinį rezultatą. Taip didesni skyriai neturi automatinio pranašumo vien dėl darbuotojų skaičiaus.</p><div id="teamRows" class="empty">Kraunami rezultatai…</div></section>
+<footer>RVPL • Kalėdos, kurios suartina 🎁</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ĮRAŠYK SUPABASE PROJECT URL IR ANON KEY, kai projektas bus sukurtas. */
+const SUPABASE_URL = "SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "SUPABASE_ANON_KEY";
+const dbReady = SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY !== "SUPABASE_ANON_KEY";
+const db = dbReady ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+const tasks=[
+{c:"LOGINIS IŠŠŪKIS",t:"Elniai ir Kalėdų seneliai",q:"Kiek kojų turi 5 elniai ir 2 Kalėdų seneliai kartu?",a:["20","24","28","30"],k:1,w:"5 elniai turi 20 kojų, o 2 žmonės – 4. Iš viso 24."},
+{c:"ŽODŽIŲ MEDŽIOKLĖ",t:"Žodžių paieška",q:"Kurį žodį galima sudaryti iš raidžių K A L Ė D O S, kiekvieną panaudojant ne daugiau nei vieną kartą?",a:["SALA","KALĖ","DOVANA","SODAS"],k:1,w:"KALĖ – visos raidės yra pateiktame rinkinyje."},
+{c:"ATMINTIES TESTAS",t:"Atminties iššūkis",q:"Eglutė, dovana, varpelis, sniegas, žvakė, mandarinas. Kurio žodžio sąraše NEBUVO?",a:["Varpelis","Mandarinas","Rogės","Žvakė"],k:2,w:"Rogių sąraše nebuvo!"},
+{c:"ATIDUMO TESTAS",t:"Kas netinka?",q:"Kuris daiktas labiausiai netinka prie kitų?",a:["Eglutės žaisliukas","Girlianda","Kalėdinis atvirukas","Termometras"],k:3,w:"Termometras nėra įprasta Kalėdų dekoracija."},
+{c:"LOGINĖ MĮSLĖ",t:"Trys dovanos",q:"Aistė, Jonas ir Rūta gavo po vieną dovaną: knygą, puodelį ir šokoladą. Aistė negavo knygos. Jonas negavo nei šokolado, nei puodelio. Rūta gavo ne puodelį. Ką gavo Rūta?",a:["Knygą","Puodelį","Šokoladą","Neįmanoma nustatyti"],k:2,w:"Jonas – knyga, Aistė – puodelis, Rūta – šokoladas."},
+{c:"SKAIČIŲ SEKA",t:"Kas toliau?",q:"Koks skaičius turi būti toliau? 2 – 4 – 8 – 16 – 32 – ?",a:["48","56","64","128"],k:2,w:"Kiekvienas skaičius dauginamas iš 2. Toliau – 64."},
+{c:"KALĖDINĖS ŽINIOS",t:"Kūčių diena",q:"Kurią dieną Lietuvoje tradiciškai švenčiamos Kūčios?",a:["Gruodžio 23 d.","Gruodžio 24 d.","Gruodžio 25 d.","Gruodžio 26 d."],k:1,w:"Kūčios švenčiamos gruodžio 24 dieną."},
+{c:"GREITA MATEMATIKA",t:"Dovanų skaičiuoklė",q:"Skyriuje yra 4 komandos po 6 žmones. Kiek iš viso žmonių?",a:["20","22","24","26"],k:2,w:"4 × 6 = 24."},
+{c:"KALĖDINĖ LOGIKA",t:"Snaigių mįslė",q:"Ant eglutės kabo 8 snaigių papuošimai. 3 nukrito. Kiek papuošimų liko kabėti?",a:["3","5","8","11"],k:1,w:"8 − 3 = 5 papuošimai."},
+{c:"GERUMO IŠŠŪKIS",t:"Paskutinė užduotis",q:"Kuris mažas gestas gali praskaidrinti kolegos dieną?",a:["Padėkoti už pagalbą","Pasakyti nuoširdų komplimentą","Pasiūlyti puodelį arbatos","Visi išvardyti"],k:3,w:"Visi šie maži gestai gali kurti šiltesnę darbo aplinką. ❤️"}
+];
+let idx=0,score=0,correct=0,remaining=60,timer=null,startedAt=0,player="",dept="",locked=false,submitted=false;
+const el=id=>document.getElementById(id);
+function tab(name){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));["play","individual","teams"].forEach(x=>el(x).classList.toggle("hidden",x!==name));if(name!=="play")loadBoards()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function showPart(id){["start","quiz","finished"].forEach(x=>el(x).classList.toggle("hidden",x!==id))}
+function start(){player=el("player").value.trim();dept=el("dept").value;if(!player||!dept){alert("Įrašyk vardą arba slapyvardį ir pasirink skyrių.");return}if(!dbReady){alert("Bendras čempionatas dar neprijungtas prie duomenų bazės. Administratorius turi įrašyti Supabase prisijungimo duomenis.");return}idx=0;score=0;correct=0;startedAt=Date.now();submitted=false;showPart("quiz");loadTask()}
+function loadTask(){clearInterval(timer);locked=false;remaining=60;let x=tasks[idx];el("counter").textContent=(idx+1)+" / 10";el("bar").style.width=(idx*10)+"%";el("timer").textContent="⏱ 60 s";el("category").textContent=x.c;el("qtitle").textContent=x.t;el("question").textContent=x.q;el("feedback").className="feedback";el("feedback").textContent="";el("nextBtn").disabled=true;el("nextBtn").textContent=idx===9?"Pateikti rezultatą →":"Kita užduotis →";el("options").innerHTML="";x.a.forEach((v,i)=>{let b=document.createElement("button");b.className="option";b.textContent=v;b.onclick=()=>answer(i);el("options").appendChild(b)});timer=setInterval(()=>{remaining--;el("timer").textContent="⏱ "+remaining+" s";if(remaining<=0)answer(-1)},1000)}
+function answer(n){if(locked)return;locked=true;clearInterval(timer);let x=tasks[idx],buttons=[...el("options").children];buttons.forEach((b,i)=>{b.disabled=true;if(i===x.k)b.classList.add("correct");if(i===n&&n!==x.k)b.classList.add("wrong")});if(n===x.k){correct++;let pts=Math.max(5,10-Math.floor((60-remaining)/12));score+=pts;el("feedback").textContent="Teisingai! +"+pts+" taškų. "+x.w;el("feedback").className="feedback show good"}else{el("feedback").textContent=(n===-1?"Laikas baigėsi! ":"Neteisingas atsakymas. ")+x.w;el("feedback").className="feedback show bad"}el("nextBtn").disabled=false}
+async function finish(){clearInterval(timer);showPart("finished");el("finalScore").textContent=score;el("finishTitle").textContent=score>=80?"Fantastiškas rezultatas!":score>=50?"Puikiai padirbėta!":"Ačiū, kad žaidei!";el("finishMsg").textContent="Teisingi atsakymai: "+correct+" iš 10. Tavo rezultatas prisideda prie "+dept+" skyriaus čempionato įskaitos.";if(submitted)return;submitted=true;let elapsed=Math.min(600,Math.round((Date.now()-startedAt)/1000));const {error}=await db.from("rvpl_championship_scores").insert({display_name:player,department:dept,score:score,correct_answers:correct,elapsed_seconds:elapsed});if(error){el("saveState").textContent=error.code==="23505"?"Šiuo vardu ir skyriumi rezultatas jau pateiktas. Vienas dalyvis gali žaisti vieną kartą.":"Rezultato nepavyko išsaugoti. Patikrink interneto ryšį arba kreipkis į organizatorių.";el("saveState").style.background="#fae8e5"}else{el("saveState").textContent="Rezultatas sėkmingai įtrauktas į bendrą RVPL čempionatą! 🎉";el("saveState").style.background="#e4f4e9"}}
+async function loadBoards(){if(!dbReady){el("individualRows").textContent="Bendra lentelė atsiras prijungus duomenų bazę.";el("teamRows").textContent="Skyrių reitingas atsiras prijungus duomenų bazę.";return}let {data,error}=await db.from("rvpl_championship_scores").select("display_name,department,score,elapsed_seconds,created_at").order("score",{ascending:false}).order("elapsed_seconds",{ascending:true}).limit(300);if(error){el("individualRows").textContent="Nepavyko gauti rezultatų.";el("teamRows").textContent="Nepavyko gauti rezultatų.";return}let top=data.slice(0,20);el("individualRows").innerHTML=top.length?table(["#","Žaidėjas","Skyrius","Taškai"],top.map((r,i)=>[i+1,esc(r.display_name),esc(r.department),r.score])):"<div class='empty'>Kol kas rezultatų nėra. Būk pirmasis!</div>";let map={};data.forEach(r=>{if(!map[r.department])map[r.department]={sum:0,count:0};map[r.department].sum+=r.score;map[r.department].count++});let teams=Object.entries(map).map(([name,v])=>({name:name,avg:v.sum/v.count,count:v.count,total:v.sum})).sort((a,b)=>b.avg-a.avg);el("teamRows").innerHTML=teams.length?table(["#","Skyrius","Vidurkis","Dalyviai"],teams.map((r,i)=>[i+1,esc(r.name),r.avg.toFixed(1),r.count])):"<div class='empty'>Kol kas skyrių rezultatų nėra.</div>"}
+function table(head,rows){return "<table><thead><tr>"+head.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>"+rows.map(row=>"<tr>"+row.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</tbody></table>"}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+el("startBtn").onclick=start;el("nextBtn").onclick=()=>{if(idx<9){idx++;loadTask()}else finish()};el("seeRanks").onclick=()=>tab("individual");
+if(!dbReady){el("startBtn").disabled=true;el("startBtn").textContent="Čempionatas dar jungiamas"}
+</script></body></html>

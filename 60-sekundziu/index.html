@@ -45,8 +45,8 @@ footer{text-align:center;color:#c9ded4;font-size:.78rem;margin:18px 0}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ĮRAŠYK SUPABASE PROJECT URL IR ANON KEY, kai projektas bus sukurtas. */
-const SUPABASE_URL = "SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://obsohazdasryzzvklxaa.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_nixOW7S0IrdRXsVNfGT4IA_dA3PNpOx";
 const dbReady = SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY !== "SUPABASE_ANON_KEY";
 const db = dbReady ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
 const tasks=[

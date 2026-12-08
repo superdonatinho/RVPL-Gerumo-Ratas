@@ -51,7 +51,7 @@ const dbReady = SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY !== "SU
 const db = dbReady ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
 const tasks=[
 {c:"LOGINIS IŠŠŪKIS",t:"Elniai ir Kalėdų seneliai",q:"Kiek kojų turi 5 elniai ir 2 Kalėdų seneliai kartu?",a:["20","24","28","30"],k:1,w:"5 elniai turi 20 kojų, o 2 žmonės – 4. Iš viso 24."},
-{c:"ŽODŽIŲ MEDŽIOKLĖ",t:"Žodžių paieška",q:"Kurį žodį galima sudaryti iš raidžių K A L Ė D O S, kiekvieną panaudojant ne daugiau nei vieną kartą?",a:["SALA","KALĖ","DOVANA","SODAS"],k:1,w:"KALĖ – visos raidės yra pateiktame rinkinyje."},
+{c:"ŽODŽIŲ MEDŽIOKLĖ",t:"Žodžių paieška",q:"Kurį žodį galima sudaryti iš raidžių E G L U T Ė, kiekvieną panaudojant ne daugiau nei vieną kartą?",a:["EGLĖ","UGNIS","TĖTIS","LĖKŠTĖ"],k:0,w:"EGLĖ – visos šio žodžio raidės yra pateiktame rinkinyje."},
 {c:"ATMINTIES TESTAS",t:"Atminties iššūkis",q:"Eglutė, dovana, varpelis, sniegas, žvakė, mandarinas. Kurio žodžio sąraše NEBUVO?",a:["Varpelis","Mandarinas","Rogės","Žvakė"],k:2,w:"Rogių sąraše nebuvo!"},
 {c:"ATIDUMO TESTAS",t:"Kas netinka?",q:"Kuris daiktas labiausiai netinka prie kitų?",a:["Eglutės žaisliukas","Girlianda","Kalėdinis atvirukas","Termometras"],k:3,w:"Termometras nėra įprasta Kalėdų dekoracija."},
 {c:"LOGINĖ MĮSLĖ",t:"Trys dovanos",q:"Aistė, Jonas ir Rūta gavo po vieną dovaną: knygą, puodelį ir šokoladą. Aistė negavo knygos. Jonas negavo nei šokolado, nei puodelio. Rūta gavo ne puodelį. Ką gavo Rūta?",a:["Knygą","Puodelį","Šokoladą","Neįmanoma nustatyti"],k:2,w:"Jonas – knyga, Aistė – puodelis, Rūta – šokoladas."},

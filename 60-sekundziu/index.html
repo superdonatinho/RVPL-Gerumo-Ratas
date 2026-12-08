@@ -5,24 +5,24 @@
 <title>RVPL | 60 sekundžių iššūkis</title>
 <style>
 :root{--g:#123a32;--g2:#245a49;--gold:#e5b34f;--cream:#fffaf0;--ink:#20352e}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#2c6652,transparent 34%),linear-gradient(145deg,#0c2923,#1b493d);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);min-height:100vh}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}body{margin:0;background:radial-gradient(circle at 20% 0,#2c6652,transparent 34%),linear-gradient(145deg,#0c2923,#1b493d);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);min-height:100vh}
 .snow{position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.5px);background-size:55px 55px,83px 83px;background-position:0 0,25px 35px}
 main{width:min(900px,calc(100% - 24px));margin:22px auto 50px;position:relative}
 header{text-align:center;color:#fff;padding:18px 8px 24px}.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:850;color:#f1d18a}
 h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1;margin:10px 0;color:#fff;text-shadow:0 4px #09241e}header p{color:#dcebe3;max-width:570px;margin:12px auto}
-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{border:1px solid #ffffff50;background:#ffffff16;color:white;padding:10px 16px;border-radius:30px;font-weight:800;cursor:pointer}.tab.active{background:var(--gold);color:#18362d;border-color:var(--gold)}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{min-height:44px;touch-action:manipulation;border:1px solid #ffffff50;background:#ffffff16;color:white;padding:10px 16px;border-radius:30px;font-weight:800;cursor:pointer}.tab.active{background:var(--gold);color:#18362d;border-color:var(--gold)}
 .panel{background:var(--cream);border:3px solid #e8c879;border-radius:24px;padding:clamp(17px,4vw,30px);box-shadow:0 18px 45px #061b17a8}
 .hidden{display:none!important}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.pill{background:#e8efdf;color:#285443;padding:7px 12px;border-radius:30px;font-size:.82rem;font-weight:800}
 h2{color:var(--g);margin:8px 0 12px;font-size:clamp(1.35rem,4vw,1.9rem)}p{line-height:1.5}.muted{color:#65776e}
-label{display:block;font-weight:800;font-size:.9rem;margin:14px 0 6px}input,select{width:100%;padding:13px;border:2px solid #d9dfd4;border-radius:12px;font:inherit;background:#fff}
-.btn{border:0;border-radius:13px;padding:14px 19px;background:var(--g);color:#fff;font-size:1rem;font-weight:850;cursor:pointer}.btn.gold{background:#d69d36;color:#18362d}.btn:disabled{opacity:.45;cursor:not-allowed}
+label{display:block;font-weight:800;font-size:.9rem;margin:14px 0 6px}input,select{width:100%;min-height:48px;padding:13px;font-size:16px;border:2px solid #d9dfd4;border-radius:12px;font:inherit;background:#fff}
+.btn{border:0;border-radius:13px;min-height:48px;padding:14px 19px;touch-action:manipulation;background:var(--g);color:#fff;font-size:1rem;font-weight:850;cursor:pointer}.btn.gold{background:#d69d36;color:#18362d}.btn:disabled{opacity:.45;cursor:not-allowed}
 .full{width:100%;margin-top:18px}.notice{font-size:.82rem;color:#6b786f;background:#f0f0e7;border-radius:12px;padding:12px;margin-top:15px}
 .progress{height:9px;background:#e8e5d9;border-radius:20px;overflow:hidden;margin:17px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#2c755c,#e2ad45)}
-.timer{font-size:1.2rem;font-weight:900;color:#b83d3d;font-variant-numeric:tabular-nums}.question{font-size:1.15rem;font-weight:800;line-height:1.5;margin:20px 0}.options{display:grid;gap:10px}.option{width:100%;text-align:left;border:2px solid #d9dfd4;border-radius:13px;background:#fff;padding:13px 15px;font-size:1rem;font-weight:700;color:var(--ink);cursor:pointer}.option:disabled{opacity:1}.option.correct{background:#e4f4e9;border-color:#2b8058}.option.wrong{background:#fae8e5;border-color:#bd4a4a}
+.timer{font-size:1.2rem;font-weight:900;color:#b83d3d;font-variant-numeric:tabular-nums}.question{font-size:1.15rem;font-weight:800;line-height:1.5;margin:20px 0}.options{display:grid;gap:10px}.option{width:100%;min-height:48px;touch-action:manipulation;text-align:left;border:2px solid #d9dfd4;border-radius:13px;background:#fff;padding:13px 15px;font-size:1rem;font-weight:700;color:var(--ink);cursor:pointer}.option:disabled{opacity:1}.option.correct{background:#e4f4e9;border-color:#2b8058}.option.wrong{background:#fae8e5;border-color:#bd4a4a}
 .feedback{display:none;padding:12px;border-radius:12px;margin-top:14px;font-weight:750}.feedback.show{display:block}.good{background:#e4f4e9;color:#205d3c}.bad{background:#fae8e5;color:#8e3030}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.score{font-size:3rem;font-weight:950;color:var(--g)}table{width:100%;border-collapse:collapse;margin-top:12px}.podium-wrap{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;gap:9px;margin:24px 0 28px}.podium-card{min-width:0;text-align:center;padding:15px 7px 12px;border-radius:16px 16px 8px 8px;background:#edf0e7;border:2px solid #d9dfd4;overflow-wrap:anywhere}.podium-card.first{background:linear-gradient(180deg,#fff1c8,#f5d77f);border-color:#d6a52f;min-height:180px;padding-top:20px}.podium-card.second{background:linear-gradient(180deg,#f3f5f5,#dce2e4);border-color:#aab5b9;min-height:145px}.podium-card.third{background:linear-gradient(180deg,#f7e6d9,#e7c2a5);border-color:#bd8966;min-height:125px}.podium-medal{font-size:2rem;line-height:1.2}.podium-place{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:900;color:#53645a;margin:5px 0}.podium-name{font-weight:900;color:#173c31;font-size:clamp(.82rem,2.7vw,1rem);line-height:1.25}.podium-score{font-size:1.35rem;font-weight:950;color:#173c31;margin-top:8px}.podium-unit{font-size:.68rem;color:#64736b}.ranking-title{color:var(--g);margin:18px 0 6px;font-size:1.1rem}@media(max-width:420px){.podium-wrap{gap:5px}.podium-card{padding-left:4px;padding-right:4px}.podium-card.first{min-height:160px}.podium-card.second{min-height:132px}.podium-card.third{min-height:115px}}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid #e2e5dc;font-size:.9rem}th{color:#68776f}.empty{padding:18px;background:#f0f0e7;border-radius:12px;color:#68776f}
 footer{text-align:center;color:#c9ded4;font-size:.78rem;margin:18px 0}
-@media(max-width:600px){.grid{grid-template-columns:1fr}main{margin-top:8px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}main{margin-top:8px}header{padding-top:12px}.panel{border-radius:18px}nav{gap:6px}.tab{padding:10px 12px}.question{font-size:1.08rem}}
 </style>
 </head>
 <body><div class="snow"></div><main>
@@ -42,13 +42,34 @@ footer{text-align:center;color:#c9ded4;font-size:.78rem;margin:18px 0}
 <section id="individual" class="panel hidden"><h2>🏆 RVPL čempionato lyderiai</h2><p class="muted">Geriausi individualūs rezultatai. Daugiausiai taškų surinkę žaidėjai kyla ant podiumo!</p><div id="podium" class="podium-wrap"></div><h3 class="ranking-title">Visa lyderių lentelė</h3><div id="individualRows" class="empty">Kraunami rezultatai…</div></section>
 <footer>RVPL • Kalėdos, kurios suartina 🎁</footer>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ĮRAŠYK SUPABASE PROJECT URL IR ANON KEY, kai projektas bus sukurtas. */
 const SUPABASE_URL = "https://obsohazdasryzzvklxaa.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_nixOW7S0IrdRXsVNfGT4IA_dA3PNpOx";
 const dbReady = SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY !== "SUPABASE_ANON_KEY";
-const db = dbReady ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+const scoresUrl = SUPABASE_URL + "/rest/v1/rvpl_championship_scores";
+async function scoresRequest(query="", options={}) {
+  if (!dbReady) throw new Error("Duomenų bazė nesukonfigūruota.");
+  const response = await fetch(scoresUrl + query, {
+    ...options,
+    headers: {
+      "apikey": SUPABASE_ANON_KEY,
+      "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    }
+  });
+  if (!response.ok) {
+    let details = {};
+    try { details = await response.json(); } catch (_) {}
+    const error = new Error(details.message || details.hint || ("HTTP " + response.status));
+    error.code = details.code || "";
+    error.status = response.status;
+    throw error;
+  }
+  if (response.status === 204) return null;
+  return response.json();
+}
 const tasks=[
 {c:"LOGINIS IŠŠŪKIS",t:"Elniai ir Kalėdų seneliai",q:"Kiek kojų turi 5 elniai ir 2 Kalėdų seneliai kartu?",a:["20","24","28","30"],k:1,w:"5 elniai turi 20 kojų, o 2 žmonės – 4. Iš viso 24."},
 {c:"ŽODŽIŲ MEDŽIOKLĖ",t:"Žodžių paieška",q:"Kurį žodį galima sudaryti iš raidžių E G L U T Ė, kiekvieną panaudojant ne daugiau nei vieną kartą?",a:["EGLĖ","UGNIS","TĖTIS","LĖKŠTĖ"],k:0,w:"EGLĖ – visos šio žodžio raidės yra pateiktame rinkinyje."},
@@ -66,14 +87,27 @@ const el=id=>document.getElementById(id);
 function tab(name){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));["play","individual"].forEach(x=>el(x).classList.toggle("hidden",x!==name));if(name==="individual")loadBoards()}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 function showPart(id){["start","quiz","finished"].forEach(x=>el(x).classList.toggle("hidden",x!==id))}
-function start(){player=el("player").value.trim();if(player.length<2){alert("Įrašyk vardą arba bent dviejų simbolių slapyvardį.");return}if(!dbReady){alert("Bendras čempionatas dar neprijungtas prie duomenų bazės. Administratorius turi įrašyti Supabase prisijungimo duomenis.");return}idx=0;score=0;correct=0;startedAt=Date.now();submitted=false;showPart("quiz");loadTask()}
+function start(){player=el("player").value.trim();if(player.length<2){alert("Įrašyk vardą arba bent dviejų simbolių slapyvardį.");return}if(!dbReady){alert("Žaidimas šiuo metu nepasiekiamas. Pabandyk dar kartą vėliau.");return}idx=0;score=0;correct=0;startedAt=Date.now();submitted=false;showPart("quiz");loadTask()}
 function loadTask(){clearInterval(timer);locked=false;remaining=60;let x=tasks[idx];el("counter").textContent=(idx+1)+" / 10";el("bar").style.width=(idx*10)+"%";el("timer").textContent="⏱ 60 s";el("category").textContent=x.c;el("qtitle").textContent=x.t;el("question").textContent=x.q;el("feedback").className="feedback";el("feedback").textContent="";el("nextBtn").disabled=true;el("nextBtn").textContent=idx===9?"Pateikti rezultatą →":"Kita užduotis →";el("options").innerHTML="";x.a.forEach((v,i)=>{let b=document.createElement("button");b.className="option";b.textContent=v;b.onclick=()=>answer(i);el("options").appendChild(b)});timer=setInterval(()=>{remaining--;el("timer").textContent="⏱ "+remaining+" s";if(remaining<=0)answer(-1)},1000)}
 function answer(n){if(locked)return;locked=true;clearInterval(timer);let x=tasks[idx],buttons=[...el("options").children];buttons.forEach((b,i)=>{b.disabled=true;if(i===x.k)b.classList.add("correct");if(i===n&&n!==x.k)b.classList.add("wrong")});if(n===x.k){correct++;let pts=Math.max(5,10-Math.floor((60-remaining)/12));score+=pts;el("feedback").textContent="Teisingai! +"+pts+" taškų. "+x.w;el("feedback").className="feedback show good"}else{el("feedback").textContent=(n===-1?"Laikas baigėsi! ":"Neteisingas atsakymas. ")+x.w;el("feedback").className="feedback show bad"}el("nextBtn").disabled=false}
-async function finish(){clearInterval(timer);showPart("finished");el("finalScore").textContent=score;el("finishTitle").textContent=score>=80?"Fantastiškas rezultatas!":score>=50?"Puikiai padirbėta!":"Ačiū, kad žaidei!";el("finishMsg").textContent="Teisingi atsakymai: "+correct+" iš 10. Ačiū, kad dalyvavai RVPL individualiame čempionate.";if(submitted)return;submitted=true;let elapsed=Math.min(600,Math.round((Date.now()-startedAt)/1000));const {error}=await db.from("rvpl_championship_scores").insert({display_name:player,score:score,correct_answers:correct,elapsed_seconds:elapsed});if(error){el("saveState").textContent=error.code==="23505"?"Šis vardas arba slapyvardis jau pateikė rezultatą. Vienas dalyvis gali žaisti vieną kartą.":"Rezultato nepavyko išsaugoti. Patikrink interneto ryšį arba kreipkis į organizatorių.";el("saveState").style.background="#fae8e5"}else{el("saveState").textContent="Rezultatas sėkmingai įtrauktas į bendrą RVPL čempionatą! 🎉";el("saveState").style.background="#e4f4e9"}}
+async function finish(){clearInterval(timer);showPart("finished");el("finalScore").textContent=score;el("finishTitle").textContent=score>=80?"Fantastiškas rezultatas!":score>=50?"Puikiai padirbėta!":"Ačiū, kad žaidei!";el("finishMsg").textContent="Teisingi atsakymai: "+correct+" iš 10. Ačiū, kad dalyvavai RVPL individualiame čempionate.";if(submitted)return;submitted=true;let elapsed=Math.min(600,Math.round((Date.now()-startedAt)/1000));try {
+await scoresRequest("", {method:"POST",headers:{"Prefer":"return=minimal"},body:JSON.stringify({display_name:player,score:score,correct_answers:correct,elapsed_seconds:elapsed})});
+el("saveState").textContent="Rezultatas sėkmingai įtrauktas į bendrą RVPL čempionatą! 🎉";
+el("saveState").style.background="#e4f4e9";
+} catch(error) {
+el("saveState").textContent=error.code==="23505"?"Šis vardas arba slapyvardis jau pateikė rezultatą. Vienas dalyvis gali žaisti vieną kartą.":"Rezultato nepavyko išsaugoti. Patikrink interneto ryšį arba kreipkis į organizatorių. Žaidimas vis tiek baigtas!";
+el("saveState").style.background="#fae8e5";
+}}
 async function loadBoards(){
 if(!dbReady){el("podium").innerHTML="";el("individualRows").textContent="Bendra lyderių lentelė atsiras prijungus duomenų bazę.";return}
-let {data,error}=await db.from("rvpl_championship_scores").select("display_name,score,elapsed_seconds,created_at").order("score",{ascending:false}).order("elapsed_seconds",{ascending:true}).limit(300);
-if(error){el("podium").innerHTML="";el("individualRows").textContent="Nepavyko gauti rezultatų.";return}
+let data;
+try {
+data=await scoresRequest("?select=display_name,score,elapsed_seconds,created_at&order=score.desc,elapsed_seconds.asc&limit=300");
+} catch(error) {
+el("podium").innerHTML="";
+el("individualRows").textContent="Nepavyko gauti rezultatų. Patikrink interneto ryšį ir bandyk dar kartą.";
+return;
+}
 let top=data.slice(0,50);
 if(!top.length){el("podium").innerHTML="";el("individualRows").innerHTML="<div class='empty'>Kol kas rezultatų nėra. Būk pirmasis!</div>";return}
 const winners=[{r:top[1],place:2,medal:"🥈",cls:"second"},{r:top[0],place:1,medal:"🥇",cls:"first"},{r:top[2],place:3,medal:"🥉",cls:"third"}].filter(x=>x.r);
@@ -84,5 +118,5 @@ el("individualRows").innerHTML=rest.length?table(["Vieta","Žaidėjas","Taškai"
 function table(head,rows){return "<table><thead><tr>"+head.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>"+rows.map(row=>"<tr>"+row.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</tbody></table>"}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 el("startBtn").onclick=start;el("nextBtn").onclick=()=>{if(idx<9){idx++;loadTask()}else finish()};el("seeRanks").onclick=()=>tab("individual");
-if(!dbReady){el("startBtn").disabled=true;el("startBtn").textContent="Čempionatas dar jungiamas"}
+if(!dbReady){el("saveState").textContent="Rezultatų lentelė laikinai nepasiekiama. Žaidimą vis tiek galima išbandyti."}
 </script></body></html>
